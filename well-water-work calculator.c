@@ -3,7 +3,7 @@
 #include <stdlib.h>
 int main(void)
 
-{   // declaring the variables
+{   // declaring all the variables
 	float h,r, inputa, inputb,fpull, W,hpull,x,a,xpull;
 	float const pi=3.1416;
 		
