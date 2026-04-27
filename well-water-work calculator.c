@@ -21,13 +21,14 @@ int main(void)
 		scanf("%f",&inputa); 
 		repeat:
 	
+	// prompting the user for the exact amount of water in the well if the user selects option 3 (other quantity)
 
 	if(inputa==3)
 	{	repeat1:
 		printf("Enter how much part of the well is full of water (Please enter the value in percentage) : ");
 		
 		scanf("%f",&inputb);
-
+		// checking if the user has entered a valid value for the amount of water in the well. The value must be between 0 and 100 (inclusive)
 		if(inputb > 100 || inputb < 0)
 		{ 
 			printf("You have entered an invalid value. The value must be within 0 ~ 100\nPlease enter the value again.\n");
@@ -37,55 +38,63 @@ int main(void)
 		printf("Okay so the well is %.2f percent full of water.\nNow enter the amount of water you want to pull out *from the existing amount of water* in the well in % (percentage) unit : ",inputb);
 		
 		scanf("%f", &xpull);
-			
+
+		// checking if the user has entered a valid value for the amount of water to pull out. The value must be between 0 and 100 (inclusive)
 		if(xpull > 100 || xpull <0)
 		{ 
 			printf("You have entered an invalid value. The value must be within 0 ~ 100\nPlease enter the value again.\n");
 			goto repeat2;
 		}
-
+		// calculating the work done by pulling out the water from the well using the formula W=m*g*H.
  				x= (h-(h*inputb/100));
  				a= (h-x)*(xpull/100);
 				W= (inputb/100)*pi*r*r*h*(xpull/100)*1000*9.8*((x+(x+a))/2) ; 
-	
+		// printing the result
 			printf("The work done by pulling out %.2f percent of existing water in the well is %.2f Joule ", xpull, W);
 	}
-	
+	// prompting the user for the amount of water to pull out if the user selects option 1 (full)
+
 	else if(inputa==1)
 	{
 			repeat4:
 		printf("Okay, so the well is full of water.\nNow enter the amount of water you want to pull out *from the existing amount of water* in the well in % (percentage) unit : ");
 		scanf("%f", &fpull);
-
+	// checking if the user has entered a valid value for the amount of water to pull out. 
 		if(fpull > 100 || fpull < 0)
 			{ 
 				printf("You have entered an invalid value. The value must be within 0 ~ 100\nPlease enter the value again.\n");
 				goto repeat4;
 			}
-
+			// calculating the work done by pulling out the water from the well using the formula W=m*g*H.
 			W= pi*r*r*h*(fpull/100)*1000*9.8*((0+h*fpull/100)/2);
-
+	// printing the result
 			printf("The work done by pulling out %.2f percent of the  water is=%.2f Joule ", fpull, W);
 	}
 
 	else if(inputa==2)
-		{
+		{  
+			
 			repeat3:
+			
+			//prompting the user for the amount of water to pull out if the user selects option 2 (half)
+			
 			printf("Okay so the well is 50 percent full of water.\nNow enter the amount of water you want to pull out *from the existing amount of water* in the well in % (percentage) unit : ");
+			
 			scanf("%f", &hpull);
-
+			// checking if the user has entered a valid value for the amount of water to pull out.
+		
 			if(hpull > 100 || hpull < 0)
 			{ 
 				printf("You have entered an invalid value. The value must be within 0 ~ 100\nPlease enter the value again.\n");
 				goto repeat3;
 			}	
-
+			// calculating the work done by pulling out the water from the well using the formula W=m*g*H.
 				W= 0.5*pi*r*r*h*(hpull/100)*1000*9.8* (( (h/2)+((h/2)+((h/2)*hpull/100)))/2);
 
 				printf("The work done by pulling out %.2f percent of the water is=%.2f  Joule ", hpull, W);
 		}
   	else 
-		{
+		{  // checking if the user has entered a valid value for the amount of water in the well. The value must be 1, 2, or 3.
   			printf("You have entered an invalid value. The input must be 1/2/3. Input again here:");
   
  			 scanf("%f",&inputa); 
