@@ -33,7 +33,7 @@ The calculation is based on the work formula: **W = Force × Distance**, where t
 
 ### Compile:
 ```bash
-gcc workdonebywell.c -o well_calculator
+gcc well-water-work calculator.c -o well_calculator
 ```
 
 ### Run:
